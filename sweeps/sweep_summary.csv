@@ -1,3 +1,4 @@
 Config,Dim,PE,Status,Clock_ns,Est_Cycles,Est_Runtime_ms,Est_Throughput_Mfeat_s,Sim_Status,Sim_Kernel_ms,Sim_Throughput_Mfeat_s,HLS_LUT,HLS_FF,HLS_BRAM,HLS_DSP,Impl_LUT,Impl_FF,Impl_BRAM,Impl_DSP,WNS_ns,Fmax_MHz,Build_Time_s
 sweep_D2_PE1,2,1,BITSTREAM_SUCCESS,6.04,131142,0.792,330.785,-,-,-,16871,9099,20,0,25846,29449,15.0,0,1.082,255.2,326.12
+sweep_D2_PE2,2,2,BITSTREAM_SUCCESS,3.77,65616,0.248,1058.311,-,-,-,33333,17706,36,0,34662,37179,15.0,0,0.818,239.1,232.18
 sweep_D16_PE1,16,1,HLS_FAILED,5.00,524348,2.622,799.908,-,-,-,-,-,-,-,-,-,-,-,-,-,0.19

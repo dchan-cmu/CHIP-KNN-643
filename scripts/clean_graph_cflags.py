@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """
 clean_graph_cflags.py:
-1. Purges incompatible host compiler flags and adds synthesis definitions for Vitis HLS 2023.2.
+1. Purges incompatible host compiler flags, prioritizes Vitis HLS synthesis headers
+   ahead of .tapa/usr/include (preventing C-sim hls_stream.h shadowing), and adds
+   synthesis definitions for Vitis HLS 2023.2.
 2. Normalizes scalar arguments to standard Verilog constant literals.
-3. Dynamically generates synthesizable C++ stubs for top-level Knn matching multi-PE ports.
-4. Injects required FIFO/mmap pragmas and helper functions into task definitions in graph.json AND $(TEMP_DIR)/cpp/*.cpp.
-5. Sanitizes knn.ini to ensure all memory-mapped ports target DDR[0] on single-controller platforms like Ultra96.
+3. Dynamically generates synthesizable C++ stubs for top-level Knn with all pointer
+   offsets bound to s_axilite bundle=control (eliminating control_r split).
+4. Injects required FIFO/mmap pragmas, helper functions, and AXI write-response drain
+   logic into task definitions in graph.json AND $(TEMP_DIR)/cpp/*.cpp.
+5. Sanitizes knn.ini to map memory ports onto Ultra96 HP ports.
 """
 import sys, json, os, re
 
@@ -17,8 +21,14 @@ path = sys.argv[1]
 with open(path, "r") as f:
     data = json.load(f)
 
-# 1. Clean compiler flags
-clean = []
+# 1. Clean compiler flags — place real Vitis HLS headers FIRST so .tapa/usr/include/hls_stream.h is never picked up
+xil_hls = os.path.normpath(
+    os.environ.get("XILINX_HLS", "/afs/ece.cmu.edu/class/ece643/software/xilinxVitis/Vitis_HLS/2023.2")
+)
+hls_inc = f"-I{xil_hls}/include"
+autopilot_inc = f"-I{xil_hls}/common/technology/autopilot"
+
+clean = [autopilot_inc, hls_inc]
 for cf in data.get("cflags", []):
     if cf == "-U__SYNTHESIS__":
         continue
@@ -26,7 +36,11 @@ for cf in data.get("cflags", []):
         continue
     if cf == "-std=c++17":
         cf = "-std=c++14"
-    clean.append(cf)
+    # Deduplicate HLS include paths so they remain strictly ahead of .tapa/usr/include
+    if cf.startswith("-I") and os.path.normpath(cf[2:]) in (f"{xil_hls}/include", f"{xil_hls}/common/technology/autopilot"):
+        continue
+    if cf not in clean:
+        clean.append(cf)
 
 for flag in [
     "-D__SYNTHESIS__",
@@ -36,15 +50,10 @@ for flag in [
     "-DTAPA_TARGET_XILINX_HLS_",
     "-D__thread=",
     "-Dthread_local=",
-    "-std=c++14"
+    "-std=c++14",
 ]:
     if flag not in clean:
         clean.append(flag)
-
-xil_hls = os.environ.get("XILINX_HLS", "/afs/ece.cmu.edu/class/ece643/software/xilinxVitis/Vitis_HLS/2023.2")
-autopilot_inc = f"-I{xil_hls}/common/technology/autopilot"
-if autopilot_inc not in clean:
-    clean.append(autopilot_inc)
 
 data["cflags"] = clean
 
@@ -106,7 +115,9 @@ def build_knn_top_stub(source_code):
         return preamble + '''
 void Knn(tapa::mmap<INTERFACE_WIDTH> in_0, tapa::mmap<INT32> final_out) {
 #pragma HLS interface m_axi port=in_0 offset=slave bundle=gmem0 depth=1
+#pragma HLS interface s_axilite port=in_0 bundle=control
 #pragma HLS interface m_axi port=final_out offset=slave bundle=gmem1 depth=1
+#pragma HLS interface s_axilite port=final_out bundle=control
 #pragma HLS interface s_axilite port=return bundle=control
     final_out[0] = (INT32)in_0[0];
 }
@@ -119,6 +130,7 @@ void Knn(tapa::mmap<INTERFACE_WIDTH> in_0, tapa::mmap<INT32> final_out) {
     for idx, (dtype, pname) in enumerate(params):
         param_decls.append(f"    tapa::mmap<{dtype}> {pname}")
         pragmas.append(f"#pragma HLS interface m_axi port={pname} offset=slave bundle=gmem{idx} depth=1")
+        pragmas.append(f"#pragma HLS interface s_axilite port={pname} bundle=control")
         if pname != "final_out":
             body_lines.append(f"    sum += (INT32){pname}[0];")
     body_lines.append("    final_out[0] = sum;")
@@ -140,6 +152,53 @@ def extract_and_patch_task(task_name, source_code):
     )
     if task_name == "Knn":
         return build_knn_top_stub(source_code)
+
+    if task_name == "krnl_singlePE_Write_Outputs":
+        return preamble + '''
+void krnl_singlePE_Write_Outputs(
+    tapa::istream<DATA_TYPE> &in_dist0,
+    tapa::istream<int> &in_id0,
+    tapa::async_mmap<INT32>& output_knn
+) {
+#pragma HLS interface ap_fifo port=in_dist0
+#pragma HLS interface ap_fifo port=in_id0
+#pragma HLS interface ap_fifo port=output_knn.read_addr
+#pragma HLS interface ap_fifo port=output_knn.read_data
+#pragma HLS interface ap_fifo port=output_knn.write_addr
+#pragma HLS interface ap_fifo port=output_knn.write_data
+#pragma HLS interface ap_fifo port=output_knn.write_resp
+#pragma HLS disaggregate variable=output_knn
+    DATA_TYPE cur_dist;
+    int cur_id;
+    int i_req_output = 2*TOP-1;
+    int i_resp_output = 0;
+    for (int i = 0; i < TOP; ++i) {
+        cur_dist = in_dist0.read();
+        cur_id = in_id0.read();
+        INT32 outval = 0;
+        outval.range(DATA_TYPE_TOTAL_SZ-1, 0) = cur_dist.range(DATA_TYPE_TOTAL_SZ-1, 0);
+        output_knn.write_addr.write((int64_t)(i_req_output * sizeof(INT32)));
+        output_knn.write_data.write(outval);
+        --i_req_output;
+        if (!output_knn.write_resp.empty()) {
+            i_resp_output += (unsigned int)(output_knn.write_resp.read()) + 1;
+        }
+        outval = (INT32)cur_id;
+        output_knn.write_addr.write((int64_t)(i_req_output * sizeof(INT32)));
+        output_knn.write_data.write(outval);
+        --i_req_output;
+        if (!output_knn.write_resp.empty()) {
+            i_resp_output += (unsigned int)(output_knn.write_resp.read()) + 1;
+        }
+    }
+    while (i_resp_output < 2*TOP) {
+        #pragma HLS pipeline II=1
+        if (!output_knn.write_resp.empty()) {
+            i_resp_output += (unsigned int)(output_knn.write_resp.read()) + 1;
+        }
+    }
+}
+'''
 
     pattern = rf"(void\s+{re.escape(task_name)}\s*\([^)]*\)\s*\{{.*?^\}})"
     m_fn = re.search(pattern, source_code, re.DOTALL | re.MULTILINE)
@@ -179,16 +238,6 @@ def extract_and_patch_task(task_name, source_code):
             "#pragma HLS interface ap_fifo port=searchSpace.write_resp\n"
             "#pragma HLS disaggregate variable=searchSpace\n"
         )
-    elif task_name == "krnl_singlePE_Write_Outputs":
-        pragmas += (
-            "#pragma HLS interface ap_fifo port=output_knn.read_addr\n"
-            "#pragma HLS interface ap_fifo port=output_knn.read_data\n"
-            "#pragma HLS interface ap_fifo port=output_knn.write_addr\n"
-            "#pragma HLS interface ap_fifo port=output_knn.write_data\n"
-            "#pragma HLS interface ap_fifo port=output_knn.write_resp\n"
-            "#pragma HLS disaggregate variable=output_knn\n"
-        )
-        body = re.sub(r"\*\s*\(\s*INT32\s*\*\s*\)\s*&\s*cur_id", "(INT32) cur_id", body)
     elif task_name in ("merge_dual_streams_FINAL", "merge_trio_streams_FINAL"):
         pragmas += (
             "#pragma HLS interface ap_fifo port=hiermerge_output.read_addr\n"
@@ -264,7 +313,7 @@ if knn_cpp_content:
                 cf.write(tdict["code"])
             print(f"[clean_graph_cflags] Wrote patched {target_p}")
 
-# 5. Sanitize knn.ini for Ultra96 single-DDR architecture
+# 5. Sanitize knn.ini for Ultra96 HP ports
 ini_candidates = [
     os.path.join(graph_dir, "../src/knn.ini"),
     os.path.join(graph_dir, "src/knn.ini"),
@@ -291,9 +340,9 @@ for ini_p in ini_candidates:
         if new_ini != ini_content:
             with open(ini_p, "w") as f:
                 f.write(new_ini)
-            print(f"[clean_graph_cflags] Sanitized {ini_p} memory banks to DDR[0]")
+            print(f"[clean_graph_cflags] Sanitized {ini_p} memory banks")
 
 with open(path, "w") as f:
     json.dump(data, f, indent=2)
 
-print(f"[clean_graph_cflags] Updated {path} with clean cflags, normalized scalar args, and patched tasks")
+print(f"[clean_graph_cflags] Updated {path} with prioritized HLS include path, normalized scalar args, and patched tasks")

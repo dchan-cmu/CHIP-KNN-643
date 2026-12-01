@@ -406,6 +406,13 @@ int main(int argc, char* argv[]) {
     // verify results
     bool match = true;
     match = verify(sw_dist, hw_dist, sw_id, hw_id, query_data, searchspace_data, TOP);
+    FILE* fp_out = fopen("hw_output.txt", "w");
+    if (fp_out) {
+        for (int i = 0; i < TOP; ++i) {
+            fprintf(fp_out, "%d %f\n", hw_id[i], static_cast<double>(hw_dist[i]));
+        }
+        fclose(fp_out);
+    }
     clog << (match ? "PASSED" : "FAILED") << endl;
     return (match ? EXIT_SUCCESS : EXIT_FAILURE);
 }

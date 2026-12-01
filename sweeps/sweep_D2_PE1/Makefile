@@ -57,8 +57,18 @@ HOST_SRCS += src/knn-host.cpp
 KNN_SRC = src/knn.cpp
 # Host compiler global settings
 CXXFLAGS += -fmessage-length=0
-CXXFLAGS += -I /opt/xilinx/xrt/lib -I /localssd/Xilinx/Vitis_HLS/2021.2/include
-LDFLAGS += -lrt -lstdc++ 
+CXXFLAGS += -I$(REPO_ROOT)/.tapa/usr/include
+ifneq ($(XILINX_HLS),)
+CXXFLAGS += -I$(XILINX_HLS)/include
+endif
+ifneq ($(XILINX_VITIS),)
+CXXFLAGS += -I$(XILINX_VITIS)/include
+endif
+ifneq ($(XILINX_XRT),)
+CXXFLAGS += -I$(XILINX_XRT)/include
+LDFLAGS += -L$(XILINX_XRT)/lib
+endif
+LDFLAGS += -L$(REPO_ROOT)/.tapa/usr/lib -lrt -lstdc++
 LDFLAGS += -ltapa -lfrt -lglog -lgflags
 
 # Kernel compiler global settings

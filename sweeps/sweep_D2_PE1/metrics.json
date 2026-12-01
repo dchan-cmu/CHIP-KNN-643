@@ -1,0 +1,33 @@
+{
+  "config_name": "sweep_D2_PE1",
+  "dimension": 2,
+  "num_pe": 1,
+  "n_points": 131072,
+  "k": 10,
+  "clock_frequency_mhz": 200,
+  "clock_period_ns": 6.043,
+  "status": "XO_SUCCESS",
+  "has_xo": true,
+  "has_xclbin": false,
+  "build_time_sec": 4.64,
+  "performance": {
+    "cycles_per_vector": 1,
+    "pts_per_pe": 131072,
+    "estimated_cycles": 131142,
+    "estimated_clock_period_ns": 6.043,
+    "estimated_runtime_sec": 0.0007924911060000001,
+    "throughput_features_sec": 330784784.85788834,
+    "throughput_queries_sec": 165392392.42894417
+  },
+  "resources": {
+    "BRAM": 20,
+    "DSP": 0,
+    "FF": 9099,
+    "LUT": 16871,
+    "URAM": 0,
+    "clock_period_ns": 6.043
+  },
+  "impl_resources": null,
+  "impl_timing": null,
+  "simulation": null
+}

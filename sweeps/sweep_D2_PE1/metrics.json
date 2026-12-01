@@ -6,10 +6,10 @@
   "k": 10,
   "clock_frequency_mhz": 200,
   "clock_period_ns": 6.043,
-  "status": "XO_SUCCESS",
+  "status": "BITSTREAM_SUCCESS",
   "has_xo": true,
-  "has_xclbin": false,
-  "build_time_sec": 4.64,
+  "has_xclbin": true,
+  "build_time_sec": 326.12,
   "performance": {
     "cycles_per_vector": 1,
     "pts_per_pe": 131072,
@@ -27,7 +27,19 @@
     "URAM": 0,
     "clock_period_ns": 6.043
   },
-  "impl_resources": null,
-  "impl_timing": null,
+  "impl_resources": {
+    "LUT": 25846,
+    "FF": 29449,
+    "BRAM": 15.0,
+    "DSP": 0,
+    "URAM": 0
+  },
+  "impl_timing": {
+    "wns_ns": 1.082,
+    "tns_ns": 0.0,
+    "target_clock_ns": 5.0,
+    "achieved_clock_ns": 5.0,
+    "fmax_mhz": 255.2
+  },
   "simulation": null
 }

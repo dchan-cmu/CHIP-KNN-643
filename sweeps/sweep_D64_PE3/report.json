@@ -1,0 +1,78 @@
+{
+  "schema": "v0.0.20210922",
+  "name": "Knn",
+  "performance": {
+    "source": "hls",
+    "clock_period": "3.775",
+    "critical_path": {
+      "load_KNN": {
+        "source": "hls",
+        "clock_period": "3.775"
+      }
+    }
+  },
+  "area": {
+    "source": "hls",
+    "total": {
+      "BRAM_18K": 52,
+      "DSP": 6,
+      "FF": 19632,
+      "LUT": 24570,
+      "URAM": 0
+    },
+    "breakdown": {
+      "compute_KNN": {
+        "count": 3,
+        "area": {
+          "source": "hls",
+          "total": {
+            "BRAM_18K": 0,
+            "DSP": 0,
+            "FF": 2960,
+            "LUT": 3062,
+            "URAM": 0
+          }
+        }
+      },
+      "load_KNN": {
+        "count": 3,
+        "area": {
+          "source": "hls",
+          "total": {
+            "BRAM_18K": 0,
+            "DSP": 0,
+            "FF": 403,
+            "LUT": 618,
+            "URAM": 0
+          }
+        }
+      },
+      "merge_trio_streams_FINAL": {
+        "count": 1,
+        "area": {
+          "source": "hls",
+          "total": {
+            "BRAM_18K": 0,
+            "DSP": 0,
+            "FF": 1237,
+            "LUT": 2547,
+            "URAM": 0
+          }
+        }
+      },
+      "para_partial_sort": {
+        "count": 3,
+        "area": {
+          "source": "hls",
+          "total": {
+            "BRAM_18K": 0,
+            "DSP": 2,
+            "FF": 1326,
+            "LUT": 2266,
+            "URAM": 0
+          }
+        }
+      }
+    }
+  }
+}

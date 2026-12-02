@@ -50,7 +50,7 @@ memory_type = 'DDR4'
 num_mem_banks = 4 
 kernel_frequency = 200 #MHz. For U280, this should always be 225.
 ### Port width (in bits) to off-chip memory
-max_port_width = 128   # For the U280, this should always be 512.
+max_port_width = 32    # Reduced from 128 to 32-bit for roofline exploration (was 512 on U280)
 
 
 if (data_type_to_use == "float"):

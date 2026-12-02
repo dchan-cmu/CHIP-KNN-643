@@ -1,3 +1,4 @@
 Config,Dim,PE,Status,Clock_ns,Est_Cycles,Est_Runtime_ms,Est_Throughput_Mfeat_s,Sim_Status,Sim_Kernel_ms,Sim_Throughput_Mfeat_s,HLS_LUT,HLS_FF,HLS_BRAM,HLS_DSP,Impl_LUT,Impl_FF,Impl_BRAM,Impl_DSP,WNS_ns,Fmax_MHz,Build_Time_s
 sweep_D2_PE1,2,1,SCAFFOLDED,5.00,131142,0.656,399.786,-,-,-,-,-,-,-,-,-,-,-,-,-,0.0
 sweep_D16_PE1,16,1,SCAFFOLDED,5.00,1048636,5.243,399.977,-,-,-,-,-,-,-,-,-,-,-,-,-,0.0
+sweep_D64_PE1,64,1,SCAFFOLDED,5.00,4194364,20.972,399.994,-,-,-,-,-,-,-,-,-,-,-,-,-,0.0

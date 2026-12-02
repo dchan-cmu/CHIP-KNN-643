@@ -50,5 +50,31 @@
     "impl_resources": null,
     "impl_timing": null,
     "simulation": null
+  },
+  {
+    "config_name": "sweep_D64_PE1",
+    "dimension": 64,
+    "num_pe": 1,
+    "n_points": 131072,
+    "k": 10,
+    "clock_frequency_mhz": 200,
+    "clock_period_ns": 5.0,
+    "status": "SCAFFOLDED",
+    "has_xo": false,
+    "has_xclbin": false,
+    "build_time_sec": 0.0,
+    "performance": {
+      "cycles_per_vector": 32,
+      "pts_per_pe": 131072,
+      "estimated_cycles": 4194364,
+      "estimated_clock_period_ns": 5.0,
+      "estimated_runtime_sec": 0.020971820000000002,
+      "throughput_features_sec": 399994278.0359549,
+      "throughput_queries_sec": 6249910.594311795
+    },
+    "resources": null,
+    "impl_resources": null,
+    "impl_timing": null,
+    "simulation": null
   }
 ]

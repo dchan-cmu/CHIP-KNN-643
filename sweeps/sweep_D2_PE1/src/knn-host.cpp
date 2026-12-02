@@ -309,11 +309,6 @@ int main(int argc, char* argv[]) {
     //printf("KDEBUG: D2I_FACTOR_W= %d\n", D2I_FACTOR_W);
     //printf("KDEBUG: I2D_FACTOR_W= %d\n", I2D_FACTOR_W);
 
-    //printf("KDEBUG: NUM_SEGMENTS = %d \n", NUM_SEGMENTS);
-    //printf("KDEBUG: SEGMENT_SIZE_IN_D = %d \n", SEGMENT_SIZE_IN_D);
-    //printf("KDEBUG: SEGMENT_SIZE_IN_L = %d \n", SEGMENT_SIZE_IN_L);
-    //printf("KDEBUG: SEGMENT_SIZE_IN_I = %d \n", SEGMENT_SIZE_IN_I);
-
     //printf("KDEBUG: PARTITION_LEN_IN_D = %d \n", PARTITION_LEN_IN_D);
     //printf("KDEBUG: PARTITION_LEN_IN_L = %d \n", PARTITION_LEN_IN_L);
     //printf("KDEBUG: PARTITION_LEN_IN_I = %d \n", PARTITION_LEN_IN_I);

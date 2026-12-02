@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Tue Dec  1 13:20:58 2026
+| Date         : Wed Dec  2 11:27:46 2026
 | Host         : ece005.ece.local.cmu.edu running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
 | Command      : report_utilization -file u96v2_sbc_base_m00_data_fifo_0_utilization_synth.rpt -pb u96v2_sbc_base_m00_data_fifo_0_utilization_synth.pb
 | Design       : u96v2_sbc_base_m00_data_fifo_0
@@ -37,8 +37,8 @@ Table of Contents
 |   LUT as Memory            |   97 |     0 |          0 |     28800 |  0.34 |
 |     LUT as Distributed RAM |   96 |     0 |            |           |       |
 |     LUT as Shift Register  |    1 |     0 |            |           |       |
-| CLB Registers              | 1025 |     0 |          0 |    141120 |  0.73 |
-|   Register as Flip Flop    | 1025 |     0 |          0 |    141120 |  0.73 |
+| CLB Registers              | 1018 |     0 |          0 |    141120 |  0.72 |
+|   Register as Flip Flop    | 1018 |     0 |          0 |    141120 |  0.72 |
 |   Register as Latch        |    0 |     0 |          0 |    141120 |  0.00 |
 | CARRY8                     |   15 |     0 |          0 |      8820 |  0.17 |
 | F7 Muxes                   |    0 |     0 |          0 |     35280 |  0.00 |
@@ -64,7 +64,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 53    |          Yes |           - |          Set |
 | 51    |          Yes |           - |        Reset |
 | 6     |          Yes |         Set |            - |
-| 915   |          Yes |       Reset |            - |
+| 908   |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -153,7 +153,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  915 |            Register |
+| FDRE     |  908 |            Register |
 | RAMD32   |  168 |                 CLB |
 | LUT1     |  111 |                 CLB |
 | LUT4     |   76 |                 CLB |

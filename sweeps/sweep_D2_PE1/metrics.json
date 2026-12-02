@@ -9,37 +9,37 @@
   "status": "BITSTREAM_SUCCESS",
   "has_xo": true,
   "has_xclbin": true,
-  "build_time_sec": 326.12,
+  "build_time_sec": 243.46,
   "performance": {
-    "cycles_per_vector": 1,
+    "cycles_per_vector": 2,
     "pts_per_pe": 131072,
-    "estimated_cycles": 131142,
+    "estimated_cycles": 262204,
     "estimated_clock_period_ns": 6.043,
-    "estimated_runtime_sec": 0.0007924911060000001,
-    "throughput_features_sec": 330784784.85788834,
-    "throughput_queries_sec": 165392392.42894417
+    "estimated_runtime_sec": 0.001584498772,
+    "throughput_features_sec": 165442854.6316349,
+    "throughput_queries_sec": 82721427.31581745
   },
   "resources": {
-    "BRAM": 20,
+    "BRAM": 8,
     "DSP": 0,
-    "FF": 9099,
-    "LUT": 16871,
+    "FF": 3922,
+    "LUT": 6322,
     "URAM": 0,
     "clock_period_ns": 6.043
   },
   "impl_resources": {
-    "LUT": 25846,
-    "FF": 29449,
-    "BRAM": 15.0,
+    "LUT": 20674,
+    "FF": 23918,
+    "BRAM": 14.5,
     "DSP": 0,
     "URAM": 0
   },
   "impl_timing": {
-    "wns_ns": 1.082,
+    "wns_ns": 1.426,
     "tns_ns": 0.0,
     "target_clock_ns": 5.0,
     "achieved_clock_ns": 5.0,
-    "fmax_mhz": 255.2
+    "fmax_mhz": 279.8
   },
   "simulation": null
 }

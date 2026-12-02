@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
-| Date         : Tue Dec  1 13:21:28 2026
+| Date         : Wed Dec  2 11:26:16 2026
 | Host         : ece005.ece.local.cmu.edu running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
 | Command      : report_utilization -file u96v2_sbc_base_Knn_1_0_utilization_synth.rpt -pb u96v2_sbc_base_Knn_1_0_utilization_synth.pb
 | Design       : u96v2_sbc_base_Knn_1_0
@@ -29,22 +29,22 @@ Table of Contents
 1. CLB Logic
 ------------
 
-+----------------------------+-------+-------+------------+-----------+-------+
-|          Site Type         |  Used | Fixed | Prohibited | Available | Util% |
-+----------------------------+-------+-------+------------+-----------+-------+
-| CLB LUTs*                  | 11020 |     0 |          0 |     70560 | 15.62 |
-|   LUT as Logic             |  8484 |     0 |          0 |     70560 | 12.02 |
-|   LUT as Memory            |  2536 |     0 |          0 |     28800 |  8.81 |
-|     LUT as Distributed RAM |     0 |     0 |            |           |       |
-|     LUT as Shift Register  |  2536 |     0 |            |           |       |
-| CLB Registers              |  8297 |     0 |          0 |    141120 |  5.88 |
-|   Register as Flip Flop    |  8297 |     0 |          0 |    141120 |  5.88 |
-|   Register as Latch        |     0 |     0 |          0 |    141120 |  0.00 |
-| CARRY8                     |   360 |     0 |          0 |      8820 |  4.08 |
-| F7 Muxes                   |   916 |     0 |          0 |     35280 |  2.60 |
-| F8 Muxes                   |     0 |     0 |          0 |     17640 |  0.00 |
-| F9 Muxes                   |     0 |     0 |          0 |      8820 |  0.00 |
-+----------------------------+-------+-------+------------+-----------+-------+
++----------------------------+------+-------+------------+-----------+-------+
+|          Site Type         | Used | Fixed | Prohibited | Available | Util% |
++----------------------------+------+-------+------------+-----------+-------+
+| CLB LUTs*                  | 4885 |     0 |          0 |     70560 |  6.92 |
+|   LUT as Logic             | 3307 |     0 |          0 |     70560 |  4.69 |
+|   LUT as Memory            | 1578 |     0 |          0 |     28800 |  5.48 |
+|     LUT as Distributed RAM |    0 |     0 |            |           |       |
+|     LUT as Shift Register  | 1578 |     0 |            |           |       |
+| CLB Registers              | 3165 |     0 |          0 |    141120 |  2.24 |
+|   Register as Flip Flop    | 3165 |     0 |          0 |    141120 |  2.24 |
+|   Register as Latch        |    0 |     0 |          0 |    141120 |  0.00 |
+| CARRY8                     |  183 |     0 |          0 |      8820 |  2.07 |
+| F7 Muxes                   |  724 |     0 |          0 |     35280 |  2.05 |
+| F8 Muxes                   |    0 |     0 |          0 |     17640 |  0.00 |
+| F9 Muxes                   |    0 |     0 |          0 |      8820 |  0.00 |
++----------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
 
@@ -63,8 +63,8 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
-| 3051  |          Yes |         Set |            - |
-| 5246  |          Yes |       Reset |            - |
+| 923   |          Yes |         Set |            - |
+| 2242  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -151,18 +151,18 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 5246 |            Register |
-| LUT3     | 3970 |                 CLB |
-| LUT5     | 3558 |                 CLB |
-| FDSE     | 3051 |            Register |
-| SRLC32E  | 1832 |                 CLB |
-| LUT6     | 1759 |                 CLB |
-| LUT4     | 1451 |                 CLB |
-| LUT2     | 1015 |                 CLB |
-| MUXF7    |  916 |                 CLB |
-| SRL16E   |  704 |                 CLB |
-| CARRY8   |  360 |                 CLB |
-| LUT1     |  239 |                 CLB |
+| FDRE     | 2242 |            Register |
+| LUT3     | 1510 |                 CLB |
+| SRLC32E  | 1448 |                 CLB |
+| LUT5     |  952 |                 CLB |
+| FDSE     |  923 |            Register |
+| MUXF7    |  724 |                 CLB |
+| LUT6     |  708 |                 CLB |
+| LUT4     |  622 |                 CLB |
+| LUT2     |  437 |                 CLB |
+| CARRY8   |  183 |                 CLB |
+| SRL16E   |  130 |                 CLB |
+| LUT1     |  115 |                 CLB |
 +----------+------+---------------------+
 
 

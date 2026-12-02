@@ -9,7 +9,7 @@
   "status": "BITSTREAM_SUCCESS",
   "has_xo": true,
   "has_xclbin": true,
-  "build_time_sec": 243.46,
+  "build_time_sec": 271.77,
   "performance": {
     "cycles_per_vector": 2,
     "pts_per_pe": 131072,

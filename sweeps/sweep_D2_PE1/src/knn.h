@@ -10,7 +10,7 @@
 #define ROUND_TO_NEXT_MULTIPLE(X, Y) (CEIL_DIVISION(X,Y) * Y)
 
 
-const int IWIDTH = 128;
+const int IWIDTH = 64;
 #define INTERFACE_WIDTH ap_uint<IWIDTH> 
 const int  INPUT_DIM = 2;
 const int  TOP = 10;
@@ -24,7 +24,7 @@ const int  TOP = 10;
                                 AP_RND, AP_SAT>
 
 // Datapacking compute's output & sort's input
-#define LOCAL_DIST_SZ   (64)
+#define LOCAL_DIST_SZ   (32)
 #define LOCAL_DIST_DTYPE ap_uint<LOCAL_DIST_SZ>
 #define INT32 ap_uint<32>
 

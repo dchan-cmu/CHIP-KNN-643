@@ -4,14 +4,10 @@
 
 #define SORT_TO_HIERMERGE_STREAM_ARGS_0(PE) \
     sort_to_hiermerge_dist_stream_##PE##_0,  \
-    sort_to_hiermerge_dist_stream_##PE##_1,  \
-    sort_to_hiermerge_id_stream_##PE##_0,  \
-    sort_to_hiermerge_id_stream_##PE##_1
+    sort_to_hiermerge_id_stream_##PE##_0
 #define SORT_TO_HIERMERGE_STREAM_ARGS_1(PE) \
-    sort_to_hiermerge_dist_stream_##PE##_2,  \
-    sort_to_hiermerge_dist_stream_##PE##_3,  \
-    sort_to_hiermerge_id_stream_##PE##_2,  \
-    sort_to_hiermerge_id_stream_##PE##_3
+    sort_to_hiermerge_dist_stream_##PE##_1,  \
+    sort_to_hiermerge_id_stream_##PE##_1
 
 
 
@@ -20,16 +16,12 @@
     .invoke(para_partial_sort, PE, 1, compute_to_sort_stream_##PE##_1, SORT_TO_HIERMERGE_STREAM_ARGS_1(PE) )
 
 
-#define HIERMERGE_STREAM_DECLS(PE) \
-    tapa::stream<DATA_TYPE, TOP>    PE_##PE##_dist_stage1_0; \
-    tapa::stream<int,       TOP>    PE_##PE##_id_stage1_0; \
-    tapa::stream<DATA_TYPE, TOP>    PE_##PE##_dist_stage1_1; \
-    tapa::stream<int,       TOP>    PE_##PE##_id_stage1_1;
+// purposefully empty #define
+#define HIERMERGE_STREAM_DECLS(PE)
+
 
 #define INVOKE_HIERMERGE_UNITS_FOR_PE(PE) \
-    .invoke(merge_dual_streams, PE, 0, 1, sort_to_hiermerge_dist_stream_##PE##_0, sort_to_hiermerge_id_stream_##PE##_0, sort_to_hiermerge_dist_stream_##PE##_1, sort_to_hiermerge_id_stream_##PE##_1, PE_##PE##_dist_stage1_0, PE_##PE##_id_stage1_0) \
-    .invoke(merge_dual_streams, PE, 2, 1, sort_to_hiermerge_dist_stream_##PE##_2, sort_to_hiermerge_id_stream_##PE##_2, sort_to_hiermerge_dist_stream_##PE##_3, sort_to_hiermerge_id_stream_##PE##_3, PE_##PE##_dist_stage1_1, PE_##PE##_id_stage1_1) \
-    .invoke(merge_dual_streams, PE, 0, 2, PE_##PE##_dist_stage1_0, PE_##PE##_id_stage1_0, PE_##PE##_dist_stage1_1, PE_##PE##_id_stage1_1, L0_out_dist_##PE, L0_out_id_##PE)
+    .invoke(merge_dual_streams, PE, 0, 1, sort_to_hiermerge_dist_stream_##PE##_0, sort_to_hiermerge_id_stream_##PE##_0, sort_to_hiermerge_dist_stream_##PE##_1, sort_to_hiermerge_id_stream_##PE##_1, L0_out_dist_##PE, L0_out_id_##PE)
 
 
 /*************************************************/
@@ -270,9 +262,7 @@ void para_partial_sort(const int PE_idx,
                        int seg_idx,
                        tapa::istream<LOCAL_DIST_DTYPE>&     compute_to_sort_stream,
                        tapa::ostream<DATA_TYPE>&           sort_to_hiermerge_dist_stream_0,
-                       tapa::ostream<DATA_TYPE>&           sort_to_hiermerge_dist_stream_1,
-                       tapa::ostream<int>&                 sort_to_hiermerge_id_stream_0,
-                       tapa::ostream<int>&                 sort_to_hiermerge_id_stream_1)
+                       tapa::ostream<int>&                 sort_to_hiermerge_id_stream_0)
 {
 #pragma HLS INLINE OFF
 
@@ -399,8 +389,6 @@ void para_partial_sort(const int PE_idx,
     #pragma HLS PIPELINE II=1
         sort_to_hiermerge_dist_stream_0.write(local_kNearstDist[0][j]);
         sort_to_hiermerge_id_stream_0.write(local_kNearstId[0][j]);
-        sort_to_hiermerge_dist_stream_1.write(local_kNearstDist[1][j]);
-        sort_to_hiermerge_id_stream_1.write(local_kNearstId[1][j]);
     }
 
     //#ifndef __SYNTHESIS__
@@ -988,10 +976,6 @@ void Knn(
     tapa::stream<int, TOP>                       sort_to_hiermerge_id_stream_0_0;
     tapa::stream<DATA_TYPE, TOP>                 sort_to_hiermerge_dist_stream_0_1;
     tapa::stream<int, TOP>                       sort_to_hiermerge_id_stream_0_1;
-    tapa::stream<DATA_TYPE, TOP>                 sort_to_hiermerge_dist_stream_0_2;
-    tapa::stream<int, TOP>                       sort_to_hiermerge_id_stream_0_2;
-    tapa::stream<DATA_TYPE, TOP>                 sort_to_hiermerge_dist_stream_0_3;
-    tapa::stream<int, TOP>                       sort_to_hiermerge_id_stream_0_3;
 
     HIERMERGE_STREAM_DECLS(0)
 

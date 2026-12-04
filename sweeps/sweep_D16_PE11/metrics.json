@@ -1,0 +1,33 @@
+{
+  "config_name": "sweep_D16_PE11",
+  "dimension": 16,
+  "num_pe": 11,
+  "n_points": 131072,
+  "k": 10,
+  "clock_frequency_mhz": 200,
+  "clock_period_ns": 3.775,
+  "status": "XO_SUCCESS",
+  "has_xo": true,
+  "has_xclbin": false,
+  "build_time_sec": 340.89,
+  "performance": {
+    "cycles_per_vector": 8,
+    "pts_per_pe": 11916,
+    "estimated_cycles": 95458,
+    "estimated_clock_period_ns": 3.775,
+    "estimated_runtime_sec": 0.00036035395,
+    "throughput_features_sec": 5819700325.1941595,
+    "throughput_queries_sec": 363731270.32463497
+  },
+  "resources": {
+    "BRAM": 92,
+    "DSP": 22,
+    "FF": 46821,
+    "LUT": 72936,
+    "URAM": 0,
+    "clock_period_ns": 3.775
+  },
+  "impl_resources": null,
+  "impl_timing": null,
+  "simulation": null
+}

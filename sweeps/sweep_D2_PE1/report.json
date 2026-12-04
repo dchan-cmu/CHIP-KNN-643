@@ -14,10 +14,10 @@
   "area": {
     "source": "hls",
     "total": {
-      "BRAM_18K": 8,
+      "BRAM_18K": 12,
       "DSP": 0,
-      "FF": 3922,
-      "LUT": 6322,
+      "FF": 5652,
+      "LUT": 9972,
       "URAM": 0
     },
     "breakdown": {
@@ -28,8 +28,8 @@
           "total": {
             "BRAM_18K": 0,
             "DSP": 0,
-            "FF": 409,
-            "LUT": 1112,
+            "FF": 431,
+            "LUT": 1321,
             "URAM": 0
           }
         }
@@ -54,21 +54,34 @@
           "total": {
             "BRAM_18K": 0,
             "DSP": 0,
-            "FF": 211,
-            "LUT": 588,
+            "FF": 275,
+            "LUT": 592,
             "URAM": 0
           }
         }
       },
-      "para_partial_sort": {
+      "merge_dual_streams": {
         "count": 1,
         "area": {
           "source": "hls",
           "total": {
             "BRAM_18K": 0,
             "DSP": 0,
-            "FF": 1116,
-            "LUT": 2227,
+            "FF": 479,
+            "LUT": 978,
+            "URAM": 0
+          }
+        }
+      },
+      "para_partial_sort": {
+        "count": 2,
+        "area": {
+          "source": "hls",
+          "total": {
+            "BRAM_18K": 0,
+            "DSP": 0,
+            "FF": 1115,
+            "LUT": 2250,
             "URAM": 0
           }
         }

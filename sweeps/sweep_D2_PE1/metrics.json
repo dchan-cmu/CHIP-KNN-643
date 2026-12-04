@@ -9,37 +9,37 @@
   "status": "BITSTREAM_SUCCESS",
   "has_xo": true,
   "has_xclbin": true,
-  "build_time_sec": 271.77,
+  "build_time_sec": 358.71,
   "performance": {
-    "cycles_per_vector": 2,
+    "cycles_per_vector": 1,
     "pts_per_pe": 131072,
-    "estimated_cycles": 262204,
+    "estimated_cycles": 131142,
     "estimated_clock_period_ns": 6.043,
-    "estimated_runtime_sec": 0.001584498772,
-    "throughput_features_sec": 165442854.6316349,
-    "throughput_queries_sec": 82721427.31581745
+    "estimated_runtime_sec": 0.0007924911060000001,
+    "throughput_features_sec": 330784784.85788834,
+    "throughput_queries_sec": 165392392.42894417
   },
   "resources": {
-    "BRAM": 8,
+    "BRAM": 12,
     "DSP": 0,
-    "FF": 3922,
-    "LUT": 6322,
+    "FF": 5652,
+    "LUT": 9972,
     "URAM": 0,
     "clock_period_ns": 6.043
   },
   "impl_resources": {
-    "LUT": 20674,
-    "FF": 23918,
+    "LUT": 22597,
+    "FF": 25694,
     "BRAM": 14.5,
     "DSP": 0,
     "URAM": 0
   },
   "impl_timing": {
-    "wns_ns": 1.426,
+    "wns_ns": 1.36,
     "tns_ns": 0.0,
     "target_clock_ns": 5.0,
     "achieved_clock_ns": 5.0,
-    "fmax_mhz": 279.8
+    "fmax_mhz": 274.7
   },
   "simulation": null
 }

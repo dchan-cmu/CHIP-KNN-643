@@ -10,7 +10,7 @@
 #define ROUND_TO_NEXT_MULTIPLE(X, Y) (CEIL_DIVISION(X,Y) * Y)
 
 
-const int IWIDTH = 32;
+const int IWIDTH = 64;
 #define INTERFACE_WIDTH ap_uint<IWIDTH> 
 const int  INPUT_DIM = 2;
 const int  TOP = 10;
@@ -39,9 +39,9 @@ const int D2L_FACTOR_W = CEIL_DIVISION(LOCAL_DIST_SZ , DATA_TYPE_TOTAL_SZ);
 const int D2I_FACTOR_W = CEIL_DIVISION(IWIDTH, (INPUT_DIM * DATA_TYPE_TOTAL_SZ));
 // I2D = Interface to Data_type
 const int I2D_FACTOR_W = CEIL_DIVISION( (INPUT_DIM * DATA_TYPE_TOTAL_SZ), IWIDTH);
-#define USING_LTYPES 0
-#define USING_SEGMENTS (0)
-#define NUM_SEGMENTS (1)
+#define USING_LTYPES 1
+#define USING_SEGMENTS (1)
+#define NUM_SEGMENTS (L2I_FACTOR_W * 2)
 
 // Round up to the nearest multiple, because otherwise some logic breaks (incorrect sizes => bad logic in edgecases)
 #define NUM_SP_PTS_PER_KRNL_PADDED ROUND_TO_NEXT_MULTIPLE(CEIL_DIVISION(NUM_SP_PTS, NUM_PE), (NUM_SEGMENTS*D2I_FACTOR_W))
@@ -51,6 +51,10 @@ const int I2D_FACTOR_W = CEIL_DIVISION( (INPUT_DIM * DATA_TYPE_TOTAL_SZ), IWIDTH
 const int PARTITION_LEN_IN_I = (NUM_BYTES_PER_KRNL_PADDED / (IWIDTH/8));
 const int PARTITION_LEN_IN_D = (NUM_BYTES_PER_KRNL_PADDED / (INPUT_DIM * DATA_TYPE_TOTAL_SZ/8));
 const int PARTITION_LEN_IN_L = (NUM_BYTES_PER_KRNL_PADDED / (INPUT_DIM * LOCAL_DIST_SZ/8));
+// We name each sub-array of the local_distance arrays a "segment".
+#define SEGMENT_SIZE_IN_I (PARTITION_LEN_IN_I / NUM_SEGMENTS)
+#define SEGMENT_SIZE_IN_L (PARTITION_LEN_IN_L / NUM_SEGMENTS)
+#define SEGMENT_SIZE_IN_D (PARTITION_LEN_IN_D / NUM_SEGMENTS)
 
 //const int SWIDTH = DATA_TYPE_TOTAL_SZ; 
 //typedef ap_axiu<SWIDTH, 0, 0, 0> pkt; 

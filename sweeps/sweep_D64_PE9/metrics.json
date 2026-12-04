@@ -1,0 +1,33 @@
+{
+  "config_name": "sweep_D64_PE9",
+  "dimension": 64,
+  "num_pe": 9,
+  "n_points": 131072,
+  "k": 10,
+  "clock_frequency_mhz": 200,
+  "clock_period_ns": 3.775,
+  "status": "XO_SUCCESS",
+  "has_xo": true,
+  "has_xclbin": false,
+  "build_time_sec": 325.65,
+  "performance": {
+    "cycles_per_vector": 32,
+    "pts_per_pe": 14564,
+    "estimated_cycles": 466178,
+    "estimated_clock_period_ns": 3.775,
+    "estimated_runtime_sec": 0.0017598219499999998,
+    "throughput_features_sec": 4766736771.296665,
+    "throughput_queries_sec": 74480262.0515104
+  },
+  "resources": {
+    "BRAM": 76,
+    "DSP": 18,
+    "FF": 52559,
+    "LUT": 62113,
+    "URAM": 0,
+    "clock_period_ns": 3.775
+  },
+  "impl_resources": null,
+  "impl_timing": null,
+  "simulation": null
+}

@@ -1,4 +1,4 @@
-#!/usr/bin/python 
+#!/usr/bin/python
 
 '''---------------------------------------
 #       Basic User Configuration
@@ -47,10 +47,10 @@ FPGA_target_name = 'u96v2_sbc_base_2023_2-vitis-platform'  # xilinx_u280_xdma_20
 FPGA_part_name   = 'xczu3eg-sbva484-1-e'                   # xcu200-fsgd2104-2-e = U200; xcu280-fsvh2892-2L-e = U280
 SLR_resource = SLR_resource_ZU3EG
 memory_type = 'DDR4'
-num_mem_banks = 4 
+num_mem_banks = 4
 kernel_frequency = 200 #MHz. For U280, this should always be 225.
 ### Port width (in bits) to off-chip memory
-max_port_width = 32    # Reduced from 128 to 32-bit for roofline exploration (was 512 on U280)
+max_port_width = 64    # Reduced from 128 to 32-bit for roofline exploration (was 512 on U280)
 
 
 if (data_type_to_use == "float"):

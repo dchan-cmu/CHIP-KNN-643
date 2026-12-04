@@ -1,0 +1,62 @@
+[
+  {
+    "rank": 0,
+    "id": 121342,
+    "distance": 1.963658332824707,
+    "distance_fixed_hex": "0x1f6b25"
+  },
+  {
+    "rank": 1,
+    "id": 21056,
+    "distance": 2.0218238830566406,
+    "distance_fixed_hex": "0x205964"
+  },
+  {
+    "rank": 2,
+    "id": 16933,
+    "distance": 2.227832794189453,
+    "distance_fixed_hex": "0x23a534"
+  },
+  {
+    "rank": 3,
+    "id": 85971,
+    "distance": 2.2824344635009766,
+    "distance_fixed_hex": "0x2484da"
+  },
+  {
+    "rank": 4,
+    "id": 96976,
+    "distance": 2.3913536071777344,
+    "distance_fixed_hex": "0x2642fc"
+  },
+  {
+    "rank": 5,
+    "id": 59279,
+    "distance": 2.4847259521484375,
+    "distance_fixed_hex": "0x27c170"
+  },
+  {
+    "rank": 6,
+    "id": 15337,
+    "distance": 2.7728309631347656,
+    "distance_fixed_hex": "0x2c5d84"
+  },
+  {
+    "rank": 7,
+    "id": 100522,
+    "distance": 2.984537124633789,
+    "distance_fixed_hex": "0x2fc0aa"
+  },
+  {
+    "rank": 8,
+    "id": 98832,
+    "distance": 3.1909360885620117,
+    "distance_fixed_hex": "0x330e13"
+  },
+  {
+    "rank": 9,
+    "id": 114386,
+    "distance": 4.051155090332031,
+    "distance_fixed_hex": "0x40d188"
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "config_name": "sweep_D64_PE7",
+  "dimension": 64,
+  "num_pe": 7,
+  "n_points": 131072,
+  "k": 10,
+  "clock_frequency_mhz": 200,
+  "clock_period_ns": 3.775,
+  "status": "BITSTREAM_SUCCESS",
+  "has_xo": true,
+  "has_xclbin": true,
+  "build_time_sec": 238.06,
+  "performance": {
+    "cycles_per_vector": 32,
+    "pts_per_pe": 18725,
+    "estimated_cycles": 599310,
+    "estimated_clock_period_ns": 3.775,
+    "estimated_runtime_sec": 0.00226239525,
+    "throughput_features_sec": 3707843711.2171273,
+    "throughput_queries_sec": 57935057.987767614
+  },
+  "resources": {
+    "BRAM": 60,
+    "DSP": 14,
+    "FF": 40998,
+    "LUT": 48307,
+    "URAM": 0,
+    "clock_period_ns": 3.775
+  },
+  "impl_resources": {
+    "LUT": 53800,
+    "FF": 66039,
+    "BRAM": 43.5,
+    "DSP": 0,
+    "URAM": 0
+  },
+  "impl_timing": {
+    "wns_ns": 0.282,
+    "tns_ns": 0.0,
+    "target_clock_ns": 5.0,
+    "achieved_clock_ns": 5.0,
+    "fmax_mhz": 212.0
+  },
+  "simulation": null
+}

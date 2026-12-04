@@ -1,0 +1,45 @@
+{
+  "config_name": "sweep_D16_PE3",
+  "dimension": 16,
+  "num_pe": 3,
+  "n_points": 131072,
+  "k": 10,
+  "clock_frequency_mhz": 200,
+  "clock_period_ns": 3.775,
+  "status": "BITSTREAM_SUCCESS",
+  "has_xo": true,
+  "has_xclbin": true,
+  "build_time_sec": 228.16,
+  "performance": {
+    "cycles_per_vector": 8,
+    "pts_per_pe": 43691,
+    "estimated_cycles": 349618,
+    "estimated_clock_period_ns": 3.775,
+    "estimated_runtime_sec": 0.00131980795,
+    "throughput_features_sec": 1588982700.0966315,
+    "throughput_queries_sec": 99311418.75603947
+  },
+  "resources": {
+    "BRAM": 28,
+    "DSP": 6,
+    "FF": 13470,
+    "LUT": 20469,
+    "URAM": 0,
+    "clock_period_ns": 3.775
+  },
+  "impl_resources": {
+    "LUT": 29390,
+    "FF": 32409,
+    "BRAM": 14.5,
+    "DSP": 0,
+    "URAM": 0
+  },
+  "impl_timing": {
+    "wns_ns": 0.817,
+    "tns_ns": 0.0,
+    "target_clock_ns": 5.0,
+    "achieved_clock_ns": 5.0,
+    "fmax_mhz": 239.1
+  },
+  "simulation": null
+}

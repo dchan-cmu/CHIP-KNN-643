@@ -1009,5 +1009,50 @@
       "fmax_mhz": 264.3
     },
     "simulation": null
+  },
+  {
+    "config_name": "sweep_D64_PE5",
+    "dimension": 64,
+    "num_pe": 5,
+    "n_points": 131072,
+    "k": 10,
+    "clock_frequency_mhz": 200,
+    "clock_period_ns": 3.775,
+    "status": "BITSTREAM_SUCCESS",
+    "has_xo": true,
+    "has_xclbin": true,
+    "build_time_sec": 235.67,
+    "performance": {
+      "cycles_per_vector": 32,
+      "pts_per_pe": 26215,
+      "estimated_cycles": 838990,
+      "estimated_clock_period_ns": 3.775,
+      "estimated_runtime_sec": 0.00316718725,
+      "throughput_features_sec": 2648598689.578584,
+      "throughput_queries_sec": 41384354.52466538
+    },
+    "resources": {
+      "BRAM": 44,
+      "DSP": 10,
+      "FF": 29567,
+      "LUT": 34684,
+      "URAM": 0,
+      "clock_period_ns": 3.775
+    },
+    "impl_resources": {
+      "LUT": 40586,
+      "FF": 48436,
+      "BRAM": 18.5,
+      "DSP": 0,
+      "URAM": 0
+    },
+    "impl_timing": {
+      "wns_ns": 0.717,
+      "tns_ns": 0.0,
+      "target_clock_ns": 5.0,
+      "achieved_clock_ns": 5.0,
+      "fmax_mhz": 233.5
+    },
+    "simulation": null
   }
 ]
